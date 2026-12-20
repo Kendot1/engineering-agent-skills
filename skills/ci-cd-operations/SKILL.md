@@ -14,8 +14,8 @@ Trace the relevant events, branch or merge references, required check identities
 
 ## Make verification and promotion reproducible
 
-- Make the runner, tool versions, dependency inputs, and working directory explicit enough to reproduce the run. Use the project's supported locked install and cache keys; do not rely on a warm cache to supply undeclared inputs. Keep untrusted contribution checks separate from jobs with publishing credentials, write permissions, or trusted artifacts.
-- Produce an identifiable immutable artifact, verify it, and promote that same artifact rather than rebuilding it in a later environment. Bind evidence to the actual tested revision and artifact. Check the promotion path rejects a different digest, stale run, or missing gate.
+- Make the runner, tool versions, locked install, and working directory reproducible on a cold cache. Keep untrusted checks unprivileged. Do not execute their scripts or restore their writable caches in credentialed jobs, or promote artifacts they produced.
+- Build once in the authorized producer workflow. Bind gates and promotion to its source revision, run, and immutable artifact digest. Reject an unexpected producer, wrong digest, stale run, or missing gate; do not rebuild after verification.
 - Define concurrency per environment so older runs cannot supersede a newer authorized promotion. Retrying an ambiguous operation requires checking its recorded state first. Design recovery around a known previous immutable artifact and compatible configuration and data. If state has changed irreversibly, document the forward repair or restore mechanism instead of promising that a code rollback is enough.
 
 ## Exercise the workflow without releasing

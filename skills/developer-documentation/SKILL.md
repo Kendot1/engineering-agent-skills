@@ -11,7 +11,7 @@ Name the reader and what they should be able to do. Inspect the actual entry poi
 
 ## Make the next action reproducible
 
-- For setup, give the supported tool versions, required services or fixture, working directory and shell when they affect the command, and the team's actual install and check commands. State what success looks like. Explain required versus optional configuration by variable name and scope; use clearly fake values, never credentials, private endpoint URLs, customer identifiers, or copied records.
+- For setup, give the supported tool versions, required services or fixture, working directory and shell when they affect the command, and the team's actual install and check commands. Give a concrete success signal and the first useful check if setup fails. Mark required and optional configuration. Use fake values, never credentials, private endpoints, customer identifiers, or copied records.
 - For a contract example, use the same input and output shapes as the handler or test. Record the distinctions callers rely on, such as omitted versus null, an allowed caller versus a denied caller, or whether a retry repeats a side effect. Don't claim that a mock represents an active environment or that an implemented route is deployed.
 - For a runbook, connect each symptom to a read-only check, the expected result, and the next step if it differs. Separate observation from steps that require access, cause writes, or affect customers. If recovery is described, say what confirms it works and when to stop and ask the responsible operator.
 

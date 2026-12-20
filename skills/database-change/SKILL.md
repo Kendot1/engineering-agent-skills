@@ -7,7 +7,9 @@ description: Design or verify schema, constraint, index, data backfill, query, o
 
 ## Establish the real starting point
 
-Read the migration history and verify the engine/version, relevant constraints, indexes, callers, and roles. Identify the exact target and affected rows before proposing a mutation. Check for existing violations of new uniqueness, nullability, or ownership rules on disposable representative data; estimate production cost from approved metadata rather than assuming a small test predicts locking or duration. Do not rewrite an applied migration to fix a new problem.
+Read the migration history and verify the engine/version, relevant constraints, indexes, callers, and roles. Identify the exact target and affected rows before proposing a mutation. Exercise new rules against both valid and violating synthetic states; estimate production cost from approved metadata rather than assuming a small test predicts locking or duration. Do not rewrite an applied migration to fix a new problem.
+
+Before recommending application, verify target-data preconditions separately. Use current, approved aggregate evidence for the named target or a separately authorized bounded read-only preflight; avoid exporting records. Check scope, freshness and intervening writes that could invalidate the result. A fixture can prove rejection of a duplicate, not that the target contains no duplicates. Mark missing or stale target evidence unverified, not zero violations.
 
 ## Design for the transition
 

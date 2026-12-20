@@ -7,7 +7,7 @@ description: Implement or repair server-side endpoints, service methods, webhook
 
 ## Locate the contract
 
-Trace the existing entry point through its callers, authorization, state changes, and response. Preserve behavior outside the requested change. For an existing interface, check omitted versus null fields, stable errors, and old clients before changing defaults. Draw the smallest boundary that enforces the new behavior; do not rewrite unrelated handlers or change persistence to avoid a contract decision.
+Trace the existing entry point through its callers, authorization, state changes, and response. Preserve behavior outside the requested change. For an existing interface, check omitted versus null fields, stable errors, and old clients before changing defaults. Use the existing handler and storage unless the contract requires a change. Add a layer only to enforce a real boundary or remove repetition that already exists.
 
 ## Enforce the decision where it matters
 

@@ -15,12 +15,12 @@ Keep the requirement, implementation, and evidence connected as the feature chan
 ## Link the plan and tasks
 
 - Map each acceptance reference to the smallest end-to-end slice that proves it. For each task, record its acceptance references, prerequisite, change, and specific check. A dependency names what must be true, not just who is working on it.
-- Check the map in both directions: every required case has an owner or task and a check, and every planned behavior change serves a requirement. Record enabling work under its dependent slice rather than inventing a new product requirement.
+- For each required case, name the proving check and its task or evidence owner. Every planned behavior change must serve a requirement; link enabling work to its dependent slice.
 - When behavior, scope, or a prerequisite changes, update the affected spec, plan, tasks, and checks together. Keep reviewer sign-off with its owner. Do not weaken an assertion or silently count a missing requirement as deferred.
 
 ## Decide what is ready
 
-- Record evidence beside the acceptance reference: exact revision or artifact, test boundary and environment, and observed result. A checked-off task means work was done, not that the outcome passed. Label what was mocked, failed, blocked, or unrun; an approved deferral is still unpassed.
+- Record the exact revision or artifact, test boundary, environment, and observed result beside each case. Task done is not acceptance passed. Label mocked, failed, blocked, and unrun checks. An approved deferral stays unpassed; record who approved it, the stage it permits, and when the check becomes mandatory again.
 - Route verification to the appropriate skills. For changed task-critical UI, look for a rendered path that proves the visible criterion; a build or a design screenshot is not that check. For changed permissions, persistence, or integration, require evidence at the boundary that enforces the outcome.
 - Reconcile the map with the named release stage and its required gates. Recheck impacted evidence when the candidate or relevant configuration changes. Give a go recommendation only when mandatory results are current; otherwise give the shortest path to clear the hold. Readiness does not authorize merge or deployment.
 

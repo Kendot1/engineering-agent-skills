@@ -1,56 +1,49 @@
 # Engineering Agent Skills
 
-One clone and one install for a web development skill set. Use this bundle to take a web feature from requirements through implementation, testing, review, release readiness, and ongoing maintenance without tracking down separate skills. It installs instructions, not a web framework or a runtime.
+Markdown instructions for taking a web feature from requirements to a reviewed release candidate. Install them in the project where you work. They don’t install a framework, runtime, or coding agent.
 
-## Get started
+## Install in a project
+
+Keep the bundle clone outside the target project. Use Python 3.9 or newer (`py -3` in Windows Command Prompt or `python3` where needed).
 
 ```sh
 git clone https://github.com/Kendot1/engineering-agent-skills.git
 cd engineering-agent-skills
-python install.py --project "/path/to/your/web-project" --dry-run
-python install.py --project "/path/to/your/web-project"
+python install.py --project "/path/to/web-project" --dry-run
+python install.py --project "/path/to/web-project"
 ```
 
-Use Python 3.9 or newer; on Windows, `py -3` works in place of `python`. On systems where the launcher is named `python3`, use that instead. The installer uses only Python’s standard library, works offline after cloning, and copies the entire bundle into the selected project’s `.agents/skills/` folder. It refuses to overwrite a different installed skill. Keep the clone outside the project, or copy the skill folders into `.agents/skills/` manually. Existing users can pull the update and rerun the installer to add new skills without changing identical ones.
+Replace the example path with an existing project folder (such as `C:\Projects\web-project` on Windows). The dry run reports what would be added without creating files. A successful install places the bundle in the project’s `.agents/skills/`; rerunning it with identical files makes no changes. It works offline after cloning and needs only the Python standard library.
 
-Open the project in Codex and start a task. Ask for the work normally and Codex can select an applicable skill, or name it explicitly (for example, `$architecture-planning`). [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills) explains where Codex looks. Other tools that support Agent Skills can use the same `SKILL.md` files wherever those tools discover skills. Installing the bundle does not install a coding agent.
+Open the target project in Codex. Ask for the task normally or choose a skill by name, for example `$frontend-implementation`. See [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills) and use the equivalent project skill location in other Agent Skills tools.
 
-## What’s inside
+### Update an existing install
 
-| Skill | Use it to |
+1. Update and review the **bundle clone**, not the project’s installed copy. Run the dry run above. Missing skills can be added and identical files stay put; any differing installed skill stops the whole install before writes.
+2. Compare the installed and new `SKILL.md` (for example, use `git diff --no-index` with those two paths; exit code 1 means they differ). If you know the previous bundle revision, `git diff OLD_REVISION HEAD -- skills` shows what changed in the bundle. If you want to replace a copy, move only that reviewed skill’s **whole folder** from `.agents/skills/` into a backup outside that directory. Leave unrelated skills alone.
+3. Run the dry run again, then install. Keep the backup until you’ve checked the result. If you want to keep a customization, merge the changes you want into that project copy by hand; the bundle installer won’t overwrite it.
+
+## Pick the skill for your next decision
+
+| If you need to… | Start here |
 | --- | --- |
-| [Feature planning](skills/feature-planning/SKILL.md) | Define the user outcome, non-goals, dependencies and observable acceptance criteria. |
-| [Spec-driven delivery](skills/spec-driven-delivery/SKILL.md) | Tie requirements to tasks, acceptance evidence, and release decisions. |
-| [Architecture planning](skills/architecture-planning/SKILL.md) | Choose a design and identify dependencies and acceptance criteria before changing code. |
-| [Product UI design](skills/product-ui-design/SKILL.md) | Establish visual hierarchy and review the actual screen before shipping. |
-| [Frontend implementation](skills/frontend-implementation/SKILL.md) | Build or refine a screen using the project’s UI conventions and verify real interactions. |
-| [Backend implementation](skills/backend-implementation/SKILL.md) | Implement a server-side behavior with a clear request and response contract. |
-| [Database change](skills/database-change/SKILL.md) | Assess and verify a schema, data migration, or persistence change. |
-| [Defensive security review](skills/defensive-security-review/SKILL.md) | Review authorization, data handling and release controls without producing exploits. |
-| [Accessibility review](skills/accessibility-review/SKILL.md) | Verify web interactions for keyboard, focus, layout, contrast and motion. |
-| [End-to-end testing](skills/end-to-end-testing/SKILL.md) | Check complete user journeys with controlled test data. |
-| [Systematic debugging](skills/systematic-debugging/SKILL.md) | Narrow down a failure and verify a small fix against the original behavior. |
-| [Code review](skills/code-review/SKILL.md) | Review a change and report concrete, evidence-backed findings. |
-| [Web performance](skills/web-performance/SKILL.md) | Measure and improve meaningful loading and interaction bottlenecks. |
-| [CI/CD operations](skills/ci-cd-operations/SKILL.md) | Build reproducible validation and release workflows without bypassing checks. |
-| [Operability and observability](skills/operability-observability/SKILL.md) | Define useful health signals, redacted telemetry, and operational response. |
-| [Developer documentation](skills/developer-documentation/SKILL.md) | Verify onboarding instructions, interfaces, and operational guidance. |
-| [Release readiness](skills/release-readiness/SKILL.md) | Gather release evidence and make a go/no-go recommendation with a rollback plan. |
+| Define scope and what counts as done | [Feature planning](skills/feature-planning/SKILL.md) for behavior and non-goals; [Spec-driven delivery](skills/spec-driven-delivery/SKILL.md) to link approved requirements to tasks and proof. |
+| Resolve a design choice | [Architecture planning](skills/architecture-planning/SKILL.md) for boundaries and tradeoffs; [Product UI design](skills/product-ui-design/SKILL.md) for hierarchy, real content, and narrow layouts. |
+| Build the smallest working slice | [Frontend implementation](skills/frontend-implementation/SKILL.md) for controls and states; [Backend implementation](skills/backend-implementation/SKILL.md) for contracts and effects; [Database change](skills/database-change/SKILL.md) for data and rollout safety. |
+| Prove the outcome or fix a failure | [End-to-end testing](skills/end-to-end-testing/SKILL.md) for an actual user journey; [Systematic debugging](skills/systematic-debugging/SKILL.md) for an unexplained defect; [Accessibility review](skills/accessibility-review/SKILL.md) or [Web performance](skills/web-performance/SKILL.md) for a specific quality boundary. |
+| Review and prepare a release | [Code review](skills/code-review/SKILL.md) for changed behavior; [Defensive security review](skills/defensive-security-review/SKILL.md) for access and data boundaries; [CI/CD operations](skills/ci-cd-operations/SKILL.md) for reproducible checks; [Release readiness](skills/release-readiness/SKILL.md) for a go/no-go on the exact candidate. |
+| Leave the next person a usable handoff | [Developer documentation](skills/developer-documentation/SKILL.md) for tested setup, contracts, and runbooks; [Operability and observability](skills/operability-observability/SKILL.md) for signals and response. |
 
-### Suggested order for a web feature
+**Example:** “Add saved items to the catalog. Agree on what should survive reload. Build the list action and its server behavior using the existing components and handler. In a browser, save an item, reload, and check it is still saved. Update the setup docs only if the steps changed; don’t deploy.”
 
-Start with **feature planning** and **spec-driven delivery** to define observable outcomes and track evidence. Use **architecture planning** and **product UI design** for decisions that need them. Implement a working slice with the frontend, backend or database skills; then exercise real journeys with **end-to-end testing** and address accessibility, defensive security and code-review findings. Measure critical journeys with **web performance** as needed. Use **CI/CD operations** to build reproducible checks, **operability and observability** to prepare actionable runtime signals, and **developer documentation** to preserve verified setup and handoff instructions. Finish with **release readiness** for the exact build and intended environment. The installer does not run this sequence, certify production readiness, or deploy anything.
-
-**Example:** “Add saved items to this catalog. First define what counts as done and propose the data and API contract. Then build the UI and server changes, run the saved-item journey with fixtures, and review the diff. Finish with a release-readiness checklist, but don’t deploy.” Use the skills relevant to that task rather than loading everything at once.
-
-The skills respect existing project instructions and permissions. They do not grant access to credentials, auto-install dependencies, authorize live tests, deploy, or merge code.
+Use the relevant skills, not the whole table for every task. A build, mock, or screenshot is useful evidence only for what it actually checks. The skills don’t grant credentials, authorize live tests, deploy, or merge.
 
 ## Looking for third-party skills?
 
-GitHub discovery now lives in the separate [GitHub Skill Discovery](https://github.com/Kendot1/github-skill-discovery) repository. This bundle still installs only the seventeen built-in skills.
+Use the separate [GitHub Skill Discovery](https://github.com/Kendot1/github-skill-discovery) repository. This installer copies only the skills bundled here.
 
 ## Contributing
 
-Make each skill distinct and focused. Use original examples with fictional data. A small, reproducible example of how an instruction improves a decision is more useful than a long checklist. Run `python -m unittest discover -s tests -v` before opening a PR. The installer tests verify filesystem behavior, not whether every agent follows the guidance.
+Make each skill focused on a different decision. Prefer one task-specific example to a long checklist. Run `python -m unittest discover -s tests -v` before opening a PR. The installer tests verify filesystem behavior, not how an agent uses the guidance.
 
 Licensed under [MIT](LICENSE).

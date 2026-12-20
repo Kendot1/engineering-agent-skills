@@ -1,6 +1,6 @@
 ---
 name: product-ui-design
-description: "Set or critique the visual direction of a web screen before implementation. Use for layout hierarchy, product-specific copy, responsive composition, and avoiding generic generated UI; use accessibility review for detailed audit."
+description: "Set or critique the visual direction of a proposed or existing web screen. Use for layout hierarchy, product-specific copy, responsive composition, and avoiding generic generated UI; use accessibility review for detailed audit."
 ---
 
 # Product UI design
@@ -9,12 +9,12 @@ description: "Set or critique the visual direction of a web screen before implem
 
 Read the user journey and the project's closest tokens, components, and shipped screens. State one sentence about who is on the screen, what they need to do, and what information makes that action trustworthy. If there is no established visual system, choose a small set of typography, spacing, and color roles; avoid adding a library to manufacture an aesthetic.
 
-Show the proposed hierarchy before polishing: first actionable information, one visibly primary action when the task calls for one, and the supporting material. Describe how that hierarchy survives narrow widths and longer real copy. Use representative fictional content rather than placeholders or impressive-looking numbers. For a new screen, identify one concrete detail that belongs to this product (for example, a pickup deadline beside the claim button), not a decorative motif that could fit any app.
+Show the hierarchy before polishing: the information needed to act, one visibly primary action when the task calls for it, and supporting detail. As the layout stacks, keep related facts and actions together: an appointment’s time, status, and Reschedule action stay in one group; optional notes can move below it. Check with longer copy and representative fictional content. Use details that belong to the task, such as a pickup deadline beside Claim, instead of generic decoration.
 
 ## Remove what has no job
 
 - Repeated cards, gradients, glass, badges, icons or rounded pills are not automatically wrong. Keep one only if it groups meaningful content, encodes a real state, or makes the next action clearer. Prefer a plain list over a card grid when scanning records is the main job.
-- Use task-specific labels and short copy; replace vague calls like “Get started” when a precise label helps. Never invent testimonials, usage numbers, capabilities or success messages. Use working destinations and clarify deliberately unavailable prototype actions.
+- Use task-specific labels and short copy; replace vague calls like “Get started” when a precise label helps. Never invent testimonials, usage numbers, capabilities or success messages. Use working destinations; omit fake controls and label deliberately unavailable prototype actions.
 - Design the meaningful states: what the person sees and can do while loading, when nothing exists, when access is denied, on failure, and after success where relevant. Distinguish a true empty result from a failed request; make recovery visible without duplicating a destructive action.
 - Name what stays constant between screens and use existing components where they support the experience. Treat additional decoration or animation as a choice to justify, not as the default finishing pass.
 

@@ -13,7 +13,7 @@ Identify the base and candidate being reviewed, or name the exact local diff. Re
 
 - Follow changed behavior to observable output or state. Look at ownership, error branches, concurrent operations, and version skew only where the change can affect them.
 - Try to disprove each candidate finding. Check for a caller invariant, validation, feature gate, or earlier behavior that makes the scenario impossible or unchanged. A comment or mock that assumes the invariant is not proof that production enforces it.
-- Use focused, authorized contract checks with synthetic fixtures where useful. Report what actually ran, on which revision, and at what boundary. A mock or passing CI badge is not evidence of a different environment. If a key assumption remains unverified, present a question or coverage gap rather than a confirmed defect.
+- Review changed fixtures, mocks, and assertions as evidence: would the wrong result still fail? Use the smallest authorized contract check at the affected boundary when useful. Report the revision, what ran, and what was mocked. If an assumption remains unverified, flag a question or coverage gap, not a confirmed defect.
 - Keep security review defensive: inspect permission checks and recommend fixes or ordinary allow/deny tests. Do not develop or reproduce exploits, probe live systems, or expose secrets. Do not edit code, install dependencies, post an approval, push, or merge solely because a review was requested.
 
 ## Report
