@@ -1,6 +1,21 @@
 # Engineering Agent Skills
 
-Markdown instructions for taking a web feature from requirements to a reviewed release candidate. Install them in the project where you work. They don’t install a framework, runtime, or coding agent.
+A curated, project-local bundle of **17 engineering skills** for coding agents: clarify a feature, design it, implement it, test the real behavior, and prepare evidence for a release decision. Each skill is a focused `SKILL.md` file, not a framework, runtime, autonomous deployment system, or guarantee of code quality.
+
+## Choose the right tool
+
+| Repository | Use it when you want to… |
+| --- | --- |
+| **Engineering Agent Skills** | Install a known set of guidance for planning, architecture, frontend, backend, data, testing, security, and release work. |
+| [GitHub Skill Discovery](https://github.com/Kendot1/github-skill-discovery) | Search external GitHub repositories, inspect pinned revisions, select skills, and explicitly review before installation or packaging. |
+
+The curated bundle never fetches or installs third-party skills.
+
+## Repository layout
+
+- `skills/<name>/SKILL.md`: the individual skill instructions.
+- `install.py`: copies the curated skills into an existing project without overwriting differences.
+- `tests/`: offline installer fixtures and compatibility checks.
 
 ## Install in a project
 
@@ -38,9 +53,12 @@ Open the target project in Codex. Ask for the task normally or choose a skill by
 
 Use the relevant skills, not the whole table for every task. A build, mock, or screenshot is useful evidence only for what it actually checks. The skills don’t grant credentials, authorize live tests, deploy, or merge.
 
-## Looking for third-party skills?
+## Quality and safety principles
 
-Use the separate [GitHub Skill Discovery](https://github.com/Kendot1/github-skill-discovery) repository. This installer copies only the skills bundled here.
+- Tie every change to an observable requirement. Prefer a small working slice over unnecessary architecture or filler UI.
+- Verify real controls, error states, accessibility, and persisted effects. A mock, build, or screenshot proves only the boundary it exercises.
+- Keep credentials, live data, destructive operations, and release decisions within the project's authorized scope. Record blocked or unrun checks instead of treating them as passed.
+- Test changes to the bundle in disposable project directories. Preserve custom installed skills and keep the review-before-replace upgrade procedure.
 
 ## Contributing
 
