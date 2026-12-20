@@ -14,7 +14,7 @@ class InstallTest(unittest.TestCase):
         self.target = self.project / ".agents" / "skills"
 
     def test_dry_run_never_creates_project_files(self):
-        self.assertIn("7 skill(s)", install(self.project, dry_run=True))
+        self.assertIn("11 skill(s)", install(self.project, dry_run=True))
         self.assertEqual(list(self.project.iterdir()), [])
 
     def test_installs_exact_bundle_and_repeat_is_a_noop(self):
@@ -39,6 +39,21 @@ class InstallTest(unittest.TestCase):
             install(self.project)
         self.assertEqual(list(self.target.iterdir()), [blocked])
         self.assertEqual(marker.read_text(encoding="utf-8"), "An unrelated skill")
+
+    def test_adds_four_skills_to_an_existing_seven_skill_install(self):
+        additions = {"feature-planning", "release-readiness",
+                     "accessibility-review", "systematic-debugging"}
+        old = {name: (BUNDLE / name / "SKILL.md").read_bytes()
+               for name in SKILLS if name not in additions}
+        for name, content in old.items():
+            directory = self.target / name
+            directory.mkdir(parents=True)
+            (directory / "SKILL.md").write_bytes(content)
+        self.assertIn("Installed 4 skill(s)", install(self.project))
+        for name, content in old.items():
+            self.assertEqual((self.target / name / "SKILL.md").read_bytes(), content)
+        for name in additions:
+            self.assertTrue((self.target / name / "SKILL.md").is_file())
 
     def test_does_not_follow_a_link_outside_the_project(self):
         other = Path(self.temp.name) / "other"

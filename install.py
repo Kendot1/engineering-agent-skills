@@ -8,9 +8,10 @@ from pathlib import Path
 
 BUNDLE = Path(__file__).resolve().parent / "skills"
 SKILLS = (
-    "architecture-planning", "backend-implementation", "code-review",
+    "accessibility-review", "architecture-planning", "backend-implementation", "code-review",
     "database-change", "defensive-security-review", "end-to-end-testing",
-    "frontend-implementation",
+    "feature-planning", "frontend-implementation", "release-readiness",
+    "systematic-debugging",
 )
 
 
