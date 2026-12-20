@@ -35,6 +35,20 @@ Open the project in Codex and start a task. Ask for the work normally and Codex 
 
 The skills respect existing project instructions and permissions. They do not grant access to credentials, auto-install dependencies, authorize live tests, deploy, or merge code.
 
+## Discover more skills on GitHub
+
+The optional finder looks through public repositories, checks actual `SKILL.md` files at pinned commits, and returns a JSON shortlist with evidence links. It ranks relevant skill names and paths above popularity, and shows declared repository license, recent activity, and whether inspection was incomplete.
+
+```sh
+python discover.py ui-ux
+python discover.py e2e --limit 3
+python discover.py frontend --repo vercel-labs/agent-skills
+```
+
+Categories: `frontend`, `ui-ux`, `backend`, `database`, `architecture`, `e2e`, `security` (defensive), and `review`. The finder uses bounded, anonymous [GitHub REST searches](https://docs.github.com/en/rest/search/search#search-repositories) and [Git tree reads](https://docs.github.com/en/rest/git/trees#get-a-tree). The shortlist is not exhaustive. A recognized marker is neither a full conformance check nor a recommendation to install. Read the pinned source, review the actual license and any scripts, and check tool permissions before using third-party instructions.
+
+See the [curated starter catalog](GITHUB-SKILLS.md) for examples from upstream maintainers and their license caveats. Discovery never clones repositories, follows links found in a skill, executes remote content, or installs any result. The one-command installer still copies only the original skills maintained in this repository.
+
 ## Contributing
 
 Make each skill distinct and focused. Use original examples with fictional data. A small, reproducible example of how an instruction improves a decision is more useful than a long checklist. Run `python -m unittest discover -s tests -v` before opening a PR. The installer tests verify filesystem behavior, not whether every agent follows the guidance.
