@@ -8,11 +8,12 @@ from pathlib import Path
 
 BUNDLE = Path(__file__).resolve().parent / "skills"
 SKILLS = (
-    "accessibility-review", "architecture-planning", "backend-implementation", "code-review",
-    "database-change", "defensive-security-review", "end-to-end-testing",
-    "feature-planning", "frontend-implementation", "product-ui-design", "release-readiness",
-    "spec-driven-delivery",
-    "systematic-debugging",
+    "accessibility-review", "architecture-planning", "backend-implementation",
+    "ci-cd-operations", "code-review", "database-change",
+    "defensive-security-review", "developer-documentation", "end-to-end-testing",
+    "feature-planning", "frontend-implementation", "operability-observability",
+    "product-ui-design", "release-readiness", "spec-driven-delivery",
+    "systematic-debugging", "web-performance",
 )
 
 

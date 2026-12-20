@@ -14,7 +14,7 @@ class InstallTest(unittest.TestCase):
         self.target = self.project / ".agents" / "skills"
 
     def test_dry_run_never_creates_project_files(self):
-        self.assertIn("13 skill(s)", install(self.project, dry_run=True))
+        self.assertIn("17 skill(s)", install(self.project, dry_run=True))
         self.assertEqual(list(self.project.iterdir()), [])
 
     def test_installs_exact_bundle_and_repeat_is_a_noop(self):
@@ -40,36 +40,31 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(list(self.target.iterdir()), [blocked])
         self.assertEqual(marker.read_text(encoding="utf-8"), "An unrelated skill")
 
-    def test_adds_six_skills_to_an_existing_seven_skill_install(self):
-        additions = {"feature-planning", "release-readiness",
-                     "accessibility-review", "systematic-debugging",
-                     "product-ui-design", "spec-driven-delivery"}
-        old = {name: (BUNDLE / name / "SKILL.md").read_bytes()
-               for name in SKILLS if name not in additions}
-        for name, content in old.items():
-            directory = self.target / name
-            directory.mkdir(parents=True)
-            (directory / "SKILL.md").write_bytes(content)
-        self.assertIn("Installed 6 skill(s)", install(self.project))
-        for name, content in old.items():
-            self.assertEqual((self.target / name / "SKILL.md").read_bytes(), content)
-        for name in additions:
-            self.assertTrue((self.target / name / "SKILL.md").is_file())
-
-    def test_adds_two_skills_to_an_existing_eleven_skill_install(self):
-        additions = {"product-ui-design", "spec-driven-delivery"}
-        old = {name: (BUNDLE / name / "SKILL.md").read_bytes()
-               for name in SKILLS if name not in additions}
-        self.assertEqual(len(old), 11)
-        for name, content in old.items():
-            directory = self.target / name
-            directory.mkdir(parents=True)
-            (directory / "SKILL.md").write_bytes(content)
-        self.assertIn("Installed 2 skill(s)", install(self.project))
-        for name, content in old.items():
-            self.assertEqual((self.target / name / "SKILL.md").read_bytes(), content)
-        for name in additions:
-            self.assertTrue((self.target / name / "SKILL.md").is_file())
+    def test_upgrades_existing_bundles_without_overwriting(self):
+        newest = {"ci-cd-operations", "developer-documentation",
+                  "operability-observability", "web-performance"}
+        prior_two = {"product-ui-design", "spec-driven-delivery"}
+        first_four = {"feature-planning", "release-readiness",
+                      "accessibility-review", "systematic-debugging"}
+        for additions, old_count in ((newest, 13), (newest | prior_two, 11),
+                                     (newest | prior_two | first_four, 7)):
+            with self.subTest(old_count=old_count), tempfile.TemporaryDirectory() as folder:
+                project = Path(folder) / "project"
+                project.mkdir()
+                target = project / ".agents" / "skills"
+                old = {name: (BUNDLE / name / "SKILL.md").read_bytes()
+                       for name in SKILLS if name not in additions}
+                self.assertEqual(len(old), old_count)
+                for name, content in old.items():
+                    directory = target / name
+                    directory.mkdir(parents=True)
+                    (directory / "SKILL.md").write_bytes(content)
+                self.assertIn(f"Installed {len(additions)} skill(s)", install(project))
+                for name, content in old.items():
+                    self.assertEqual((target / name / "SKILL.md").read_bytes(), content)
+                for name in additions:
+                    self.assertEqual((target / name / "SKILL.md").read_bytes(),
+                                     (BUNDLE / name / "SKILL.md").read_bytes())
 
     def test_does_not_follow_a_link_outside_the_project(self):
         other = Path(self.temp.name) / "other"

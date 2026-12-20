@@ -1,6 +1,6 @@
 # Engineering Agent Skills
 
-One clone and one install for a web development skill set. Use this bundle to take a web feature from requirements through implementation, testing, review, and release readiness without tracking down separate skills. It installs instructions, not a web framework or a runtime.
+One clone and one install for a web development skill set. Use this bundle to take a web feature from requirements through implementation, testing, review, release readiness, and ongoing maintenance without tracking down separate skills. It installs instructions, not a web framework or a runtime.
 
 ## Get started
 
@@ -31,11 +31,15 @@ Open the project in Codex and start a task. Ask for the work normally and Codex 
 | [End-to-end testing](skills/end-to-end-testing/SKILL.md) | Check complete user journeys with controlled test data. |
 | [Systematic debugging](skills/systematic-debugging/SKILL.md) | Narrow down a failure and verify a small fix against the original behavior. |
 | [Code review](skills/code-review/SKILL.md) | Review a change and report concrete, evidence-backed findings. |
+| [Web performance](skills/web-performance/SKILL.md) | Measure and improve meaningful loading and interaction bottlenecks. |
+| [CI/CD operations](skills/ci-cd-operations/SKILL.md) | Build reproducible validation and release workflows without bypassing checks. |
+| [Operability and observability](skills/operability-observability/SKILL.md) | Define useful health signals, redacted telemetry, and operational response. |
+| [Developer documentation](skills/developer-documentation/SKILL.md) | Verify onboarding instructions, interfaces, and operational guidance. |
 | [Release readiness](skills/release-readiness/SKILL.md) | Gather release evidence and make a go/no-go recommendation with a rollback plan. |
 
 ### Suggested order for a web feature
 
-Start with **feature planning** and **spec-driven delivery** to define observable outcomes and track evidence. Use **architecture planning** and **product UI design** for decisions that need them. Implement a working slice with the frontend, backend or database skills; then exercise real journeys with **end-to-end testing** and address accessibility, defensive security and code-review findings. Finish with **release readiness** for the exact build and intended environment. The installer does not run this sequence, certify production readiness, or deploy anything.
+Start with **feature planning** and **spec-driven delivery** to define observable outcomes and track evidence. Use **architecture planning** and **product UI design** for decisions that need them. Implement a working slice with the frontend, backend or database skills; then exercise real journeys with **end-to-end testing** and address accessibility, defensive security and code-review findings. Measure critical journeys with **web performance** as needed. Use **CI/CD operations** to build reproducible checks, **operability and observability** to prepare actionable runtime signals, and **developer documentation** to preserve verified setup and handoff instructions. Finish with **release readiness** for the exact build and intended environment. The installer does not run this sequence, certify production readiness, or deploy anything.
 
 **Example:** “Add saved items to this catalog. First define what counts as done and propose the data and API contract. Then build the UI and server changes, run the saved-item journey with fixtures, and review the diff. Finish with a release-readiness checklist, but don’t deploy.” Use the skills relevant to that task rather than loading everything at once.
 
@@ -43,7 +47,7 @@ The skills respect existing project instructions and permissions. They do not gr
 
 ## Looking for third-party skills?
 
-GitHub discovery now lives in the separate [GitHub Skill Discovery](https://github.com/Kendot1/github-skill-discovery) repository. This bundle still installs only the thirteen built-in skills.
+GitHub discovery now lives in the separate [GitHub Skill Discovery](https://github.com/Kendot1/github-skill-discovery) repository. This bundle still installs only the seventeen built-in skills.
 
 ## Contributing
 
