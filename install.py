@@ -10,7 +10,8 @@ BUNDLE = Path(__file__).resolve().parent / "skills"
 SKILLS = (
     "accessibility-review", "architecture-planning", "backend-implementation", "code-review",
     "database-change", "defensive-security-review", "end-to-end-testing",
-    "feature-planning", "frontend-implementation", "release-readiness",
+    "feature-planning", "frontend-implementation", "product-ui-design", "release-readiness",
+    "spec-driven-delivery",
     "systematic-debugging",
 )
 

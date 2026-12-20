@@ -20,7 +20,9 @@ Open the project in Codex and start a task. Ask for the work normally and Codex 
 | Skill | Use it to |
 | --- | --- |
 | [Feature planning](skills/feature-planning/SKILL.md) | Define the user outcome, non-goals, dependencies and observable acceptance criteria. |
+| [Spec-driven delivery](skills/spec-driven-delivery/SKILL.md) | Tie requirements to tasks, acceptance evidence, and release decisions. |
 | [Architecture planning](skills/architecture-planning/SKILL.md) | Choose a design and identify dependencies and acceptance criteria before changing code. |
+| [Product UI design](skills/product-ui-design/SKILL.md) | Establish visual hierarchy and review the actual screen before shipping. |
 | [Frontend implementation](skills/frontend-implementation/SKILL.md) | Build or refine a screen using the project’s UI conventions and verify real interactions. |
 | [Backend implementation](skills/backend-implementation/SKILL.md) | Implement a server-side behavior with a clear request and response contract. |
 | [Database change](skills/database-change/SKILL.md) | Assess and verify a schema, data migration, or persistence change. |
@@ -31,13 +33,17 @@ Open the project in Codex and start a task. Ask for the work normally and Codex 
 | [Code review](skills/code-review/SKILL.md) | Review a change and report concrete, evidence-backed findings. |
 | [Release readiness](skills/release-readiness/SKILL.md) | Gather release evidence and make a go/no-go recommendation with a rollback plan. |
 
+### Suggested order for a web feature
+
+Start with **feature planning** and **spec-driven delivery** to define observable outcomes and track evidence. Use **architecture planning** and **product UI design** for decisions that need them. Implement a working slice with the frontend, backend or database skills; then exercise real journeys with **end-to-end testing** and address accessibility, defensive security and code-review findings. Finish with **release readiness** for the exact build and intended environment. The installer does not run this sequence, certify production readiness, or deploy anything.
+
 **Example:** “Add saved items to this catalog. First define what counts as done and propose the data and API contract. Then build the UI and server changes, run the saved-item journey with fixtures, and review the diff. Finish with a release-readiness checklist, but don’t deploy.” Use the skills relevant to that task rather than loading everything at once.
 
 The skills respect existing project instructions and permissions. They do not grant access to credentials, auto-install dependencies, authorize live tests, deploy, or merge code.
 
 ## Looking for third-party skills?
 
-GitHub discovery now lives in the separate [GitHub Skill Discovery](https://github.com/Kendot1/github-skill-discovery) repository. This bundle still installs only the eleven built-in skills.
+GitHub discovery now lives in the separate [GitHub Skill Discovery](https://github.com/Kendot1/github-skill-discovery) repository. This bundle still installs only the thirteen built-in skills.
 
 ## Contributing
 
